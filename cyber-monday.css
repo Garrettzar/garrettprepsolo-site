@@ -1,8 +1,11 @@
 /* Cyber Monday — scoped so existing GarrettPrep pages retain their style. */
 .cm-banner[hidden], .cm-teaser[hidden], .cm-state[hidden], #cm-form[hidden] {display:none!important}
-.cm-banner {background:#800020;color:#fff;text-align:center;padding:10px 18px;font-size:14px;line-height:1.5;font-weight:650}
-.cm-banner a {color:#fff}
-.cm-teaser {background:#f2eadb;border-block:1px solid #dcccb1;padding:24px 0}
+.cm-banner {background:#800020;color:#fff;text-align:center;padding:13px 16px;font-size:14px;line-height:1.55;font-weight:500;border-bottom:2px solid #5e1028}
+.cm-banner a {color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px}
+.cm-banner strong {font-size:12px;letter-spacing:.1em;color:#fff1c9;background:#ffffff19;border:1px solid #ffffff4a;border-radius:4px;padding:2px 8px}
+.cm-banner b {font-weight:850;color:#fff}
+.cm-banner-link {font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.cm-teaser {background:#f2eadb;border-bottom:2px solid #dcccb1;padding:27px 0}
 .cm-teaser-inner {display:flex;justify-content:space-between;align-items:center;gap:24px}
 .cm-teaser strong {display:block;color:#800020;font-size:clamp(20px,2.8vw,30px);line-height:1.25}
 .cm-teaser p {margin:6px 0 0;max-width:700px}
@@ -45,6 +48,7 @@
 .cm-form-panel .cm-small {margin:15px 0 0}
 .cm-form-panel a {color:#800020}
 .cm-state .button {display:inline-flex;width:auto!important;margin-top:10px;color:#fff}
+.cm-preview-note {background:#f0dfb6;padding:12px 14px;border:1px solid #d7b96e;border-radius:5px;color:#65410c;font-size:14px;font-weight:700;margin:0 0 16px}
 .cm-status {font-weight:600;font-size:14px;line-height:1.6;min-height:15px}
 .cm-faq {padding-top:60px;padding-bottom:85px;max-width:850px}
 .cm-faq h2 {font-size:36px;margin:0 0 16px}
