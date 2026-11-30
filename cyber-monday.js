@@ -14,9 +14,17 @@
 
   const campaign = document.getElementById("cm-form");
   if (!campaign) return;
-  document.getElementById("cm-before").hidden = now >= START;
-  document.getElementById("cm-after").hidden = now < END;
-  campaign.hidden = !active;
+  document.getElementById("cm-before").hidden = now >= START || preview;
+  document.getElementById("cm-after").hidden = now < END || preview;
+  campaign.hidden = !active && !preview;
+  const previewNote = document.getElementById("cm-preview-note");
+  if (previewNote) previewNote.hidden = !preview || active;
+  if (preview && !active) {
+    // Visual review only; disabled fields cannot submit a reservation.
+    for (const control of campaign.querySelectorAll("input, button")) control.disabled = true;
+    const submit = document.getElementById("cm-submit");
+    if (submit) submit.textContent = "Reservations Open Monday";
+  }
   const mainCta = document.getElementById("cm-main-cta");
   if (mainCta && !active) {
     mainCta.textContent = now < START ? "Reservations Open Monday" : "Offer Ended";
