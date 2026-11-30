@@ -4,21 +4,33 @@
   const END   = Date.parse("2026-12-01T05:00:00Z"); // Tue 00:00 EST (exclusive)
   const now = Date.now();
   const active = now >= START && now < END;
-  const preview = new URLSearchParams(window.location.search).get("cyber_preview") === "1";
+  const previewRequested = new URLSearchParams(location.search).get("cyber_preview") === "1";
+  // Keep preview mode for the entire browsing session, including Back/Home navigation.
+  let previewSaved = false;
+  try {
+    if (previewRequested) sessionStorage.setItem("gp-cyber-preview-v1", "1");
+    previewSaved = sessionStorage.getItem("gp-cyber-preview-v1") === "1";
+  } catch { /* Query-string preview still works if storage is blocked. */ }
+  const preview = previewRequested || previewSaved;
   const visible = active || preview;
   for (const banner of document.querySelectorAll(".cm-banner, .cm-teaser")) banner.hidden = !visible;
-  // Carry visual-preview mode from the homepage banner into the offer page.
+  // Persist preview in site-local navigation, even if storage is blocked.
   if (preview && !active) {
-    for (const a of document.querySelectorAll(".cm-banner a, .cm-teaser a")) {
-      const dest = new URL(a.href);
-      dest.searchParams.set("cyber_preview", "1");
-      a.href = dest.href;
+    for (const a of document.querySelectorAll('a[href]')) {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("mailto:")) continue;
+      try {
+        const dest = new URL(a.href, location.href);
+        if (dest.origin !== location.origin) continue;
+        dest.searchParams.set("cyber_preview", "1");
+        a.href = dest.href;
+      } catch {}
     }
   }
 
   // The preview parameter reveals the design, never unlocks early/late form submissions.
   const nav = document.getElementById("nav-price-cta");
-  if (nav && active) { nav.textContent = "Cyber Monday: $34.99"; nav.href = "cyber-monday.html"; }
+  if (nav && visible) { nav.textContent = "Lock In $34.99"; nav.href = "cyber-monday.html" + (preview && !active ? "?cyber_preview=1" : ""); }
 
   const campaign = document.getElementById("cm-form");
   if (!campaign) return;
@@ -28,14 +40,17 @@
   const previewNote = document.getElementById("cm-preview-note");
   if (previewNote) previewNote.hidden = !preview || active;
   if (preview && !active) {
-    // Visual review only; disabled fields cannot submit a reservation.
-    for (const control of campaign.querySelectorAll("input, button")) control.disabled = true;
-    const submit = document.getElementById("cm-submit");
-    if (submit) submit.textContent = "Reservations Open Monday";
+    // Exact Monday appearance, but reject any preview-mode submission.
+    campaign.addEventListener("submit", event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      document.getElementById("cm-status").textContent =
+        "This is a preview. No reservation was submitted.";
+    }, true);
   }
   const mainCta = document.getElementById("cm-main-cta");
-  if (mainCta && !active) {
-    mainCta.textContent = now < START ? "Reservations Open Monday" : "Offer Ended";
+  if (mainCta && !active && !preview) {
+    mainCta.textContent = now < START ? "See the Cyber Monday Offer" : "Offer Ended";
     mainCta.href = now < START ? "#reserve" : "./#launch";
   }
   const keys = ["utm_source","utm_medium","utm_campaign","utm_content"];
@@ -72,7 +87,7 @@
       if (!response.ok) throw new Error("Submission failed");
       campaign.dataset.state = "received";
       button.textContent = "Request Received";
-      status.textContent = "Your request is in! We'll review requests in timestamp order and email the first 25 eligible people to confirm their $34.99 founder's price. You haven't been charged.";
+      status.textContent = "Your request is in! We'll review requests in timestamp order and email the first 25 eligible people to confirm their $34.99 Cyber Monday price. You haven't been charged.";
       (window.dataLayer ||= []).push({event:"gp_cyber_reservation_request",campaign:"cyber-monday-first-25-2026"});
     } catch {
       delete campaign.dataset.state;
