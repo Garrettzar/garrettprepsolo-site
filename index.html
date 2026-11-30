@@ -14,14 +14,18 @@
 <meta name="theme-color" content="#165a38">
 <link rel="icon" href="assets/garrettprep-favicon.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cyber-monday.css">
 <script src="product-config.js" defer>
 </script>
 <script src="launch.js" defer></script>
+<script src="cyber-monday.js" defer></script>
 <script src="script.js" defer>
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="cm-banner" hidden><a href="cyber-monday.html">CYBER MONDAY · First 25 founder’s price requests · $34.99 · No payment today · See offer</a></div>
+
 <header>
 <div class="wrap nav">
 <a class="brand" href="#top">
@@ -31,7 +35,7 @@
 <nav aria-label="Main navigation">
 <a class="nav-challenge" href="challenge.html">Free Challenge</a>
 <a href="#inside">The deck</a>
-<a class="button button-outline small" href="#launch">Get First Access</a>
+<a class="button button-outline small" id="nav-price-cta" href="#launch">Get First Access</a>
 </nav>
 </div>
 </header>
@@ -53,6 +57,11 @@
 </span>
 <span class="button preview-action">Take the Free SAT Challenge <span aria-hidden="true">→</span></span>
 </a>
+</section>
+<section class="cm-teaser" hidden aria-label="Cyber Monday founder’s price">
+<div class="wrap cm-teaser-inner"><div><strong>Cyber Monday: Reserve a $34.99 Founder’s Price.</strong>
+<p>Only the first 25 eligible requests qualify. First access to ordering when the deck is ready. No payment or commitment today.</p></div>
+<a class="button" href="cyber-monday.html">Request Your Price</a></div>
 </section>
 <div class="deck-count">
 <div class="wrap">
