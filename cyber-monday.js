@@ -7,6 +7,14 @@
   const preview = new URLSearchParams(window.location.search).get("cyber_preview") === "1";
   const visible = active || preview;
   for (const banner of document.querySelectorAll(".cm-banner, .cm-teaser")) banner.hidden = !visible;
+  // Carry visual-preview mode from the homepage banner into the offer page.
+  if (preview && !active) {
+    for (const a of document.querySelectorAll(".cm-banner a, .cm-teaser a")) {
+      const dest = new URL(a.href);
+      dest.searchParams.set("cyber_preview", "1");
+      a.href = dest.href;
+    }
+  }
 
   // The preview parameter reveals the design, never unlocks early/late form submissions.
   const nav = document.getElementById("nav-price-cta");
