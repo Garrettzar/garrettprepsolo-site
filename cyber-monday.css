@@ -1,0 +1,72 @@
+/* Cyber Monday — scoped so existing GarrettPrep pages retain their style. */
+.cm-banner[hidden], .cm-teaser[hidden], .cm-state[hidden], #cm-form[hidden] {display:none!important}
+.cm-banner {background:#800020;color:#fff;text-align:center;padding:13px 16px;font-size:14px;line-height:1.55;font-weight:500;border-bottom:2px solid #5e1028}
+.cm-banner a {color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px}
+.cm-banner strong {font-size:12px;letter-spacing:.1em;color:#fff1c9;background:#ffffff19;border:1px solid #ffffff4a;border-radius:4px;padding:2px 8px}
+.cm-banner b {font-weight:850;color:#fff}
+.cm-banner-link {font-weight:800;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.cm-teaser {background:#f2eadb;border-bottom:2px solid #dcccb1;padding:27px 0}
+.cm-teaser-inner {display:flex;justify-content:space-between;align-items:center;gap:24px}
+.cm-teaser strong {display:block;color:#800020;font-size:clamp(20px,2.8vw,30px);line-height:1.25}
+.cm-teaser p {margin:6px 0 0;max-width:700px}
+.cm-teaser .button {flex-shrink:0}
+.cm-page {background:#f8f5ee}
+.cm-hero {display:grid;grid-template-columns:1.03fr .97fr;gap:45px;align-items:center;padding-top:70px;padding-bottom:80px}
+.cm-eyebrow {color:#800020;font-weight:800;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin:0 0 16px}
+.cm-copy h1 {font-size:clamp(40px,5.2vw,70px);line-height:1.04;letter-spacing:-.04em;margin:0 0 22px}
+.cm-copy h1 em {color:#800020}
+.cm-intro {font-size:clamp(19px,2vw,25px);line-height:1.4;max-width:680px;margin:0 0 18px}
+.cm-price {display:flex;flex-direction:column;margin:14px 0;border-left:5px solid #800020;padding:6px 18px}
+.cm-price span {font-size:clamp(48px,6.2vw,80px);font-weight:850;line-height:1.05;letter-spacing:-.035em}
+.cm-price small {font-size:14px;color:#536258}
+.cm-lead {max-width:560px;font-size:17px}
+.cm-benefits {margin:20px 0 24px}
+.cm-benefits p {display:flex;gap:14px;align-items:baseline;margin:8px 0;font-size:15px}
+.cm-benefits strong {color:#800020}
+.cm-main-cta {min-height:54px;text-align:center}
+.cm-fine,.cm-small {font-size:13px;line-height:1.55;color:#64716a}
+.cm-fine {max-width:560px;margin-top:16px}
+.cm-showcase {margin:0;align-self:center}
+.cm-card-fan {position:relative;min-height:470px;border:1px solid #d7d7ca;border-radius:15px;background:#e9eee4;display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
+.cm-card {position:absolute;width:37%;max-width:240px;box-shadow:0 20px 30px #1e382d45;border-radius:11px}
+.cm-card-rw {transform:translate(-63%,9%) rotate(-15deg);z-index:1}
+.cm-card-game {transform:translate(0,-5%) rotate(0deg);z-index:3}
+.cm-card-math {transform:translate(65%,9%) rotate(15deg);z-index:2}
+.cm-showcase figcaption {font-size:12px;color:#63716a;text-align:center;margin-top:10px}
+.cm-reserve-band {background:#165a38;color:#fff;padding:75px 0}
+.cm-reserve-layout {display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.cm-reserve-copy .cm-eyebrow {color:#dbefd5}
+.cm-reserve-copy h2 {font-size:clamp(30px,3vw,46px);line-height:1.14;margin:0 0 18px}
+.cm-reserve-copy .cm-small {color:#e4ede3}
+.cm-form-panel {background:#f9f6f0;color:#243b30;border-radius:12px;padding:32px;box-shadow:0 9px 40px #143d2920}
+.cm-form-panel h2 {font-size:clamp(25px,2.4vw,35px);line-height:1.2;margin:0 0 15px}
+.cm-form-panel label {display:block;font-weight:650;font-size:14px}
+.cm-form-panel input[type=email] {display:block;width:100%;padding:15px;border:1px solid #9cab9b;border-radius:5px;background:#fff;color:#243b30;margin:6px 0 18px;font:inherit}
+.cm-form-panel .cm-consent {display:flex;gap:10px;font-weight:450;line-height:1.45;margin:6px 0 22px}
+.cm-consent input {width:18px;height:18px;flex-shrink:0;margin:3px 0 0}
+.cm-form-panel .button {width:100%;padding:16px 12px}
+.cm-form-panel .cm-small {margin:15px 0 0}
+.cm-form-panel a {color:#800020}
+.cm-state .button {display:inline-flex;width:auto!important;margin-top:10px;color:#fff}
+.cm-preview-note {background:#f0dfb6;padding:12px 14px;border:1px solid #d7b96e;border-radius:5px;color:#65410c;font-size:14px;font-weight:700;margin:0 0 16px}
+.cm-status {font-weight:600;font-size:14px;line-height:1.6;min-height:15px}
+.cm-faq {padding-top:60px;padding-bottom:85px;max-width:850px}
+.cm-faq h2 {font-size:36px;margin:0 0 16px}
+.cm-faq details {padding:18px 0;border-bottom:1px solid #d0d7cd}
+.cm-faq summary {font-weight:700;cursor:pointer}
+.cm-faq p {margin:8px 0 0}
+.cm-footer {padding-block:26px}
+@media (max-width:900px) {
+ .cm-hero,.cm-reserve-layout {grid-template-columns:1fr;gap:28px}
+ .cm-card-fan {min-height:380px}
+ .cm-reserve-band {padding:42px 0}
+ .cm-teaser-inner {flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (max-width:540px) {
+ .cm-hero {padding-top:35px;padding-bottom:45px}
+ .cm-card-fan {min-height:290px}
+ .cm-card {width:42%}
+ .cm-form-panel {padding:22px}
+ .cm-teaser .button {width:100%}
+ .cm-banner {font-size:12px}
+}
