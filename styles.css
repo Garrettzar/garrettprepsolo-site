@@ -174,22 +174,6 @@ h3 {
   width:min(100%,262px);
   border-radius:17px;
   box-shadow:0 15px 26px #233c3033}
-.deck-count {
-  background:var(--green);
-  color:white;
-  padding:29px 0}
-.deck-count .wrap {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px}
-.deck-count strong {
-  font-size:21px;
-  font-weight:550}
-.deck-count p {
-  margin:0;
-  font-size:14px;
-  color:#e4ecdf}
 .two {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -757,13 +741,6 @@ h1 {
 .section {
   padding-top:65px;
   padding-bottom:65px}
-.deck-count .wrap {
-  display:block;
-  text-align:center}
-.deck-count strong {
-  font-size:18px}
-.deck-count p {
-  margin-top:8px}
 .two {
   gap:28px}
 .section-top {
