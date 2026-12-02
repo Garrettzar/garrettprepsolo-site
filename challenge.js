@@ -196,10 +196,6 @@ function renderResults(moveFocus) {
   get("result-score").textContent = `${score} out of ${size} correct`;
   const title = get("result-title");
   title.textContent = resultMessages[score];
-  const missed = attempt.ids.map(id => byId.get(id)).find((q, i) => q.answer !== attempt.submitted[i]);
-  get("takeaway").textContent = score === size
-    ? "Try explaining a clue in your own words. Teaching the shortcut helps you remember it."
-    : `One to remember for round two: ${missed.clue}`;
   get("share-status").textContent = "";
   get("share-fallback").hidden = true;
   if (moveFocus) title.focus();
@@ -261,22 +257,6 @@ get("share").addEventListener("click", async () => {
     input.select();
   }
 });
-
-const productCta = get("product-cta");
-const product = window.GARRETTPREP_PRODUCT;
-if (product?.purchaseEnabled && product.ctaHref) {
-  try {
-    const checkout = new URL(product.ctaHref, new URL("./", location.href));
-    if (checkout.protocol === "https:" && checkout.href !== productCta.href && !product.ctaHref.trim().startsWith("#")) {
-      productCta.hidden = false;
-      productCta.href = checkout.href;
-      productCta.textContent = product.ctaLabel;
-    }
-  } catch {
-    // Keep the waitlist link if the checkout URL is invalid.
-  }
-}
-productCta.addEventListener("click", () => track("garrettprep:results-product-click"));
 
 attempt = restore();
 if (!attempt) newAttempt();

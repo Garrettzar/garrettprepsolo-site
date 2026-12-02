@@ -1,10 +1,4 @@
 "use strict";
-const config = window.GARRETTPREP_PRODUCT;
-document.querySelectorAll("[data-fulfillment]").forEach(el => el.textContent = config.fulfillment);
-
-// Preserve useful entry points from the former tutoring homepage.
-const legacyAnchors = { "#pricing": "#launch", "#contact": "#launch" };
-if (legacyAnchors[location.hash]) location.replace(legacyAnchors[location.hash]);
 
 // The card is the control: tap, click, Enter, or Space to turn it over.
 const cardLabels = {
